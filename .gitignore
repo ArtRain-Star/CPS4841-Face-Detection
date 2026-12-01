@@ -1,0 +1,6 @@
+__pycache__/
+*.zip
+data/
+checkpoints/
+.env
+kaggle.json
