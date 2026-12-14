@@ -1,0 +1,11 @@
+archive_path,ground_truth,prediction,p_fake,visual_observation
+real_vs_fake/real-vs-fake/test/real/50134.jpg,0,1,0.9163530468940735,Deep shadow and a narrow crop
+real_vs_fake/real-vs-fake/test/real/69759.jpg,0,1,0.9079870581626892,Centered face and a plain backdrop
+real_vs_fake/real-vs-fake/test/real/36751.jpg,0,1,0.9057308435440063,Vivid makeup and colored hair
+real_vs_fake/real-vs-fake/test/real/32803.jpg,0,1,0.8932386636734009,Centered pose with an overcast sky
+real_vs_fake/real-vs-fake/test/real/54538.jpg,0,1,0.873951256275177,Bright headband and off-axis crop
+real_vs_fake/real-vs-fake/test/fake/ZH9IZ8HQ6F.jpg,1,0,0.024136625230312347,Plausible face in a crowded scene
+real_vs_fake/real-vs-fake/test/fake/BZNI1K2YKB.jpg,1,0,0.02913297899067402,Sunglasses hide the eye region
+real_vs_fake/real-vs-fake/test/fake/U1428D6ZNE.jpg,1,0,0.03291571885347366,Microphone and strong warm lighting
+real_vs_fake/real-vs-fake/test/fake/A6TZA5R76U.jpg,1,0,0.03836538642644882,Natural-looking smile and hair detail
+real_vs_fake/real-vs-fake/test/fake/NFMRSUR4JC.jpg,1,0,0.038607463240623474,Downward gaze and bright clothing
