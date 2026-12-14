@@ -25,6 +25,7 @@ def hog(image):
     pixels = np.asarray(image.convert("L").resize((64, 64), Image.Resampling.BILINEAR), dtype=float)
     dy, dx = np.gradient(pixels)
     magnitude = np.hypot(dx, dy)
+    # Split gradient magnitude between adjacent orientation bins (NumPy HOG adapted from Dalal & Triggs).
     bins = (np.arctan2(dy, dx) % np.pi) * (9 / np.pi)
     lower = np.floor(bins).astype(int)
     upper_weight = bins - lower
@@ -35,6 +36,7 @@ def hog(image):
     hist += np.bincount((9 * cells + (lower + 1) % 9).ravel(),
                         weights=(magnitude * upper_weight).ravel(), minlength=576)
     hist = hist.reshape(8, 8, 9)
+    # Concatenate overlapping 2x2 cells, clip large responses and normalize again.
     blocks = np.concatenate([hist[:7, :7], hist[:7, 1:], hist[1:, :7], hist[1:, 1:]], axis=2)
     blocks /= np.maximum(np.linalg.norm(blocks, axis=2, keepdims=True), 1e-8)
     np.minimum(blocks, 0.2, out=blocks)
@@ -84,6 +86,7 @@ def main():
     args = parser.parse_args()
     if min(args.train_per_class, args.test_per_class) < 1:
         parser.error("Both sample sizes must be positive.")
+    # Use one hash set for both splits to reject identical files.
     seen = set()
     with ZipFile(args.archive) as archive:
         x_train, y_train, train_paths = sample(archive, "train", args.train_per_class, 4841, seen)

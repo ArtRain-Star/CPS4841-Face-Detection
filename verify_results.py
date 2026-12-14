@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 
+# ChatGPT/Codex helped implement this independent check of the archived outputs.
 def read_csv(name):
     with (ROOT / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
@@ -39,6 +40,7 @@ def main():
                 score = float(row[model + "_p_fake"])
                 check(0 <= score <= 1 and pred == int(score > 0.5), row["archive_path"])
             counts[2 * int(row["ground_truth"]) + pred] += 1
+        # Index pairs as 00, 01, 10 and 11 with generated faces as the positive class.
         tn, fp, fn, tp = counts
         actual = dict(tn=tn, fp=fp, fn=fn, tp=tp, accuracy=(tn+tp)/len(rows),
                       precision=tp/(tp+fp), recall=tp/(tp+fn), f1=2*tp/(2*tp+fp+fn))
@@ -48,6 +50,17 @@ def main():
             best = min(saved["history"], key=lambda e: e["loss"])
             check(saved["best_epoch"] == best["epoch"], model + " checkpoint")
         print(f"{model:10} accuracy={actual['accuracy']:.2%}  F1={actual['f1']:.2%}  FP={fp} FN={fn}")
+
+    # Compare the Dec 14 rerun with the archived experiment without replacing it.
+    rerun = read_csv("rerun.csv")
+    check(len(rerun) == len(rows), "Rerun sample count")
+    for a, b in zip(rows, rerun):
+        for key in ("archive_path", "ground_truth"):
+            check(a[key] == b[key], "Rerun mismatch: " + key)
+    for key in ("hog", "cnn", "resnet18"):
+        changed = sum(a[key] != b[key] for a, b in zip(rows, rerun))
+        correct = sum(b[key] == b["ground_truth"] for b in rerun)
+        print(f"Rerun {key}: {correct}/{len(rows)} correct, {changed} predictions changed")
 
     review = read_csv("resnet18_error_review.csv")
     check(len(review) == len({r["archive_path"] for r in review}) == 10, "Error review size")

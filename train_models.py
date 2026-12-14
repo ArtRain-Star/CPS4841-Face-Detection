@@ -19,10 +19,12 @@ from resnet18 import ResNet18
 from small_cnn import small_cnn
 
 
+# ChatGPT/Codex assisted with this runner, including data checks, optimization and evaluation.
 def load_images(archive, paths, seen, size=96):
     pixels, labels = [], []
     for path in paths:
         data = archive.read(path)
+        # Share the digest set across all splits to catch byte-identical copies.
         digest = hashlib.sha256(data).digest()
         if digest in seen:
             raise ValueError(f"Duplicate image bytes at {path}")
@@ -70,6 +72,7 @@ def fit(model, splits, epochs, name):
         val_accuracy = (val_logits.argmax(1) == vy).float().mean().item()
         history.append(dict(epoch=epoch, loss=val_loss, accuracy=val_accuracy))
         print(f"{name} epoch {epoch} validation accuracy {val_accuracy:.4f}", flush=True)
+        # Select by validation loss alone. Copy the weights before later updates.
         if val_loss < best_loss:
             best_loss = val_loss
             best_epoch = epoch
@@ -82,6 +85,7 @@ def evaluate(model, split, paths, epoch, history, folder):
     x, truth = split
     scores = inference(model, x).softmax(1)[:, 1]
     predictions = (scores > 0.5).long()
+    # With fake=1, 2 * truth + prediction indexes TN, FP, FN, TP.
     tn, fp, fn, tp = torch.bincount(2 * truth + predictions, minlength=4).tolist()
     metrics = dict(accuracy=(tn + tp) / len(truth), precision=tp / max(1, tp + fp),
                    recall=tp / max(1, tp + fn), f1=2 * tp / max(1, 2 * tp + fp + fn),
@@ -116,11 +120,13 @@ def main():
     cnn = small_cnn()
     epoch, history = fit(cnn, splits, 12, "cnn")
     evaluate(cnn, splits[2], test, epoch, history, args.output / "cnn")
+    # Use the official ImageNet parameters (https://download.pytorch.org/models/resnet18-f37072fd.pth).
     backbone = ResNet18()
     backbone.load_state_dict(torch.load(args.weights, weights_only=True))
     backbone.fc = nn.Identity()
     mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
     std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
+    # Inference uses eval mode and no gradients. Only the new linear head is trained.
     embedding_splits = [(inference(backbone, (x - mean) / std), y) for x, y in splits]
     head = nn.Linear(512, 2)
     epoch, history = fit(head, embedding_splits, 20, "resnet18")

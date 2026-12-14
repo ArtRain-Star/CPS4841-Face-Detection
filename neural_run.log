@@ -1,0 +1,35 @@
+Loaded 2000 train, 400 validation and 1000 test images
+cnn epoch 1 validation accuracy 0.5200
+cnn epoch 2 validation accuracy 0.5450
+cnn epoch 3 validation accuracy 0.5750
+cnn epoch 4 validation accuracy 0.5925
+cnn epoch 5 validation accuracy 0.6125
+cnn epoch 6 validation accuracy 0.5025
+cnn epoch 7 validation accuracy 0.6000
+cnn epoch 8 validation accuracy 0.6175
+cnn epoch 9 validation accuracy 0.6300
+cnn epoch 10 validation accuracy 0.5975
+cnn epoch 11 validation accuracy 0.6425
+cnn epoch 12 validation accuracy 0.6325
+cnn {'accuracy': 0.66, 'precision': 0.7094240837696335, 'recall': 0.542, 'f1': 0.6145124716553289, 'tn': 389, 'fp': 111, 'fn': 229, 'tp': 271, 'best_epoch': 11}
+resnet18 epoch 1 validation accuracy 0.6400
+resnet18 epoch 2 validation accuracy 0.6300
+resnet18 epoch 3 validation accuracy 0.6800
+resnet18 epoch 4 validation accuracy 0.6650
+resnet18 epoch 5 validation accuracy 0.6475
+resnet18 epoch 6 validation accuracy 0.6875
+resnet18 epoch 7 validation accuracy 0.6775
+resnet18 epoch 8 validation accuracy 0.6900
+resnet18 epoch 9 validation accuracy 0.6875
+resnet18 epoch 10 validation accuracy 0.6375
+resnet18 epoch 11 validation accuracy 0.6900
+resnet18 epoch 12 validation accuracy 0.6925
+resnet18 epoch 13 validation accuracy 0.6725
+resnet18 epoch 14 validation accuracy 0.6950
+resnet18 epoch 15 validation accuracy 0.6775
+resnet18 epoch 16 validation accuracy 0.6900
+resnet18 epoch 17 validation accuracy 0.6500
+resnet18 epoch 18 validation accuracy 0.6850
+resnet18 epoch 19 validation accuracy 0.6700
+resnet18 epoch 20 validation accuracy 0.6900
+resnet18 {'accuracy': 0.706, 'precision': 0.7076612903225806, 'recall': 0.702, 'f1': 0.7048192771084337, 'tn': 355, 'fp': 145, 'fn': 149, 'tp': 351, 'best_epoch': 12}

@@ -29,6 +29,18 @@ python verify_results.py
 - [Error review](resnet18_error_review.csv) lists five false positives and five false negatives with visual observations. These deliberately selected examples cannot establish what caused an error.
 - [Original baseline outputs](results/) and the [validation manifest](validation_files.txt) document the sample.
 
+## Execution logs and reproducibility
+
+The table above uses the original predictions. The [baseline log](results/run.log) records the original HOG run. On December 14, all three methods were run again on the same files in the same order. The logs below are the actual printed outputs of that repeat run.
+
+| Rerun | Accuracy | Predictions changed out of 1,000 | Output |
+| --- | ---: | ---: | --- |
+| HOG + SVM | 66.20% | 3 | [HOG log](hog_run.log) |
+| Small CNN | 66.00% | 0 | [Neural log](neural_run.log) |
+| ResNet-18 | 70.60% | 0 | [Neural log](neural_run.log) |
+
+[Repeat predictions](rerun.csv) preserve the second run separately. The HOG difference amounts to one fewer correct prediction. Its exact cause is unknown. The ranking did not change. Run the verification command above to compare both files.
+
 ## Reproduce the experiment
 
 Download [140k Real and Fake Faces](https://www.kaggle.com/datasets/xhlulu/140k-real-and-fake-faces) as an intact ZIP and the [official ResNet-18 ImageNet weights](https://download.pytorch.org/models/resnet18-f37072fd.pth). Place both files in a local **data/** directory. Use a fresh Python 3.13 environment and run from the repository root.
@@ -64,3 +76,6 @@ ResNet-18 still flagged 145 real photographs as fake and missed 149 generated fa
   slides and the speaker script. An initial HOG implementation relied on
   unavailable scikit-image. It was replaced with a NumPy implementation and run
   on the original data. The supplied baseline manifests were retained for comparison.
+
+
+ChatGPT with Codex (GPT-6.3 Astra for the final review, earlier model version unrecorded) also helped prepare the report, verification code, documentation and repeat run. The missing scikit-image dependency was identified during the initial environment check. The project used NumPy gradient histograms instead. The project-specific work includes matching sample paths across methods, adapting the classifier to two labels, and comparing errors at the image level. See the inline source notes in the scripts.
